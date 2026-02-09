@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAXFIT - Alcance o Máximo do Seu Potencial</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <div id="welcomePage" class="page">
+        <div class="welcome-card">
+            <img src="img/MAXFIT.jpg" alt="MAXFIT" class="welcome-logo">
+            <h1 class="welcome-title">MAXFIT</h1>
+            <p class="welcome-subtitle">Alcance o Máximo do Seu Potencial</p>
+            <p class="welcome-description">
+                A MAXFIT é a sua plataforma completa de fitness e bem-estar. 
+                Acompanhe seus treinos, monitorize o seu progresso, aceda a 
+                planos personalizados e atinja os seus objetivos com precisão científica.
+            </p>
+            <div class="welcome-features">
+                <div class="feature-item">✓ Biblioteca com 27+ exercícios</div>
+                <div class="feature-item">✓ Planos de treino personalizados</div>
+                <div class="feature-item">✓ Tracking completo de progresso</div>
+                <div class="feature-item">✓ Calculadoras fitness avançadas</div>
+            </div>
+            <button onclick="showPage('loginPage')" class="welcome-btn">Começar Agora</button>
+        </div>
+    </div>
+
+//Login
+    <div id="loginPage" class="page hidden">
+        <div class="card">
+            <img src="img/MAXFIT.jpg" alt="MAXFIT" class="logo-img">
+            <h1>Bem-vindo á MAXFIT</h1>
+            <p class="subtitle">Cria a tua conta para continuar</p>
+            
+            <input type="email" id="loginEmail" placeholder="Email" autocomplete="email">
+            <div class="password-wrapper">
+                <input type="password" id="loginPassword" placeholder="Palavra-passe" autocomplete="current-password">
+                <span onclick="togglePasswordVisibility('loginPassword')" id="toggleLoginPass">👁️</span>
+            </div>
+            
+            <button onclick="login()">Entrar</button>
+            <p style="text-align:center;margin-top:15px;">Ainda não tem conta?</p>
+            <button class="secondary" onclick="showPage('registerPage')">Criar Conta Gratuita</button>
+            
+            <p style="text-align:center;margin-top:20px;font-size:12px;">
+                <a href="#" onclick="verContasRegistadas(); return false;" style="color:#667eea;">Ver contas registadas</a> | 
+                <a href="#" onclick="limparTodasContas(); return false;" style="color:#ff4757;">Limpar todas as contas</a>
+            </p>
+        </div>
+    </div>
+
+    <div id="registerPage" class="page hidden">
+        <div class="card">
+            <img src="img/MAXFIT.jpg" alt="MAXFIT" class="logo-img">
+            <h2>Criar Conta</h2>
+            
+            <input type="text" id="regNome" placeholder="Nome completo">
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <div class="password-wrapper">
+                <input type="password" id="regPassword" placeholder="Palavra-passe">
+                <span onclick="togglePasswordVisibility('regPassword')" id="toggleRegPass">👁️</span>
+            </div>
+            
+            <h3 style="margin-top:20px;">Dados Pessoais</h3>
+            <label style="margin-top:10px;">
+                Data de Nascimento:
+                <input type="date" id="regDataNascimento" required>
+            </label>
+            <input type="number" id="regPeso" placeholder="Peso (kg)" step="0.1">
+            <input type="number" id="regAltura" placeholder="Altura (cm)">
+            
+            <label style="margin-top:10px;">
+                Sexo:
+                <select id="regSexo">
+                    <option value="M">Masculino</option>
+                    <option value="F">Feminino</option>
+                </select>
+            </label>
+            
+            <label style="margin-top:10px;">
+                Nível de Atividade:
+                <select id="regNivel">
+                    <option value="sedentario">Sedentário</option>
+                    <option value="leve">Levemente Ativo</option>
+                    <option value="moderado">Moderadamente Ativo</option>
+                    <option value="intenso">Muito Ativo</option>
+                    <option value="extremo">Extremamente Ativo</option>
+                </select>
+            </label>
+            
+            <button onclick="register()">Criar Conta</button>
+            <button class="secondary" onclick="showPage('loginPage')">Voltar</button>
+        </div>
+    </div>
+
+    <div id="dashboardPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <h1>SEJA BEM-VINDO Á MAXFIT</h1>
+                <div class="header-actions">
+                    <button class="settings-btn" onclick="showPage('definicoesPage')" title="Definições">⚙️</button>
+                    <button class="logout-btn" onclick="logout()">Sair</button>
+                </div>
+            </div>
+            
+            <div class="user-info">
+                <h2 id="userName">Olá!</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="statPeso">-- kg</div>
+                        <div class="stat-label">Peso Atual</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statIMC">--</div>
+                        <div class="stat-label">IMC</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statTreinos">0</div>
+                        <div class="stat-label">Treinos</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="statCalorias">0</div>
+                        <div class="stat-label">Cal. Queimadas</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-grid">
+                <button class="menu-btn" onclick="showPage('treinosPage')">
+                    Meus Treinos💪
+                </button>
+                <button class="menu-btn" onclick="showPage('exerciciosPage')">
+                    Exercícios🏋️ 
+                </button>
+                <button class="menu-btn" onclick="showPage('planosPage')">
+                    Planos📋
+                </button>
+                <button class="menu-btn" onclick="showPage('historicoPage')">
+                    Histórico📊
+                </button>
+                <button class="menu-btn" onclick="showPage('calculadorasPage')">
+                    Calculadora🧮 
+                </button>
+                <button class="menu-btn" onclick="showPage('perfilPage')">
+                    Perfil👤 
+                </button>
+                <button class="menu-btn" onclick="showPage('localizacaoPage')">
+                    Localização🚩
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="exerciciosPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('dashboardPage')">← Voltar</button>
+                <h2>Biblioteca de Exercícios</h2>
+            </div>
+            
+            <div class="filter-bar">
+                <select id="filterCategoria" onchange="filterExercicios()">
+                    <option value="todos">Todos</option>
+                    <option value="peito">Peito</option>
+                    <option value="costas">Costas</option>
+                    <option value="pernas">Pernas</option>
+                    <option value="ombros">Ombros</option>
+                    <option value="bracos">Braços</option>
+                    <option value="abdomen">Abdómen</option>
+                    <option value="cardio">Cardio</option>
+                </select>
+            </div>
+            
+            <div id="exerciciosList" class="list-container"></div>
+        </div>
+    </div>
+
+    <div id="treinosPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('dashboardPage')">← Voltar</button>
+                <h2>Meus Treinos</h2>
+            </div>
+            
+            <button class="btn-primary" onclick="showPage('novoTreinoPage')">+ Novo Treino</button>
+            
+            <div id="treinosList" class="list-container"></div>
+        </div>
+    </div>
+
+    <div id="novoTreinoPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('treinosPage')">← Voltar</button>
+                <h2>Novo Treino</h2>
+            </div>
+            
+            <input type="text" id="treinoNome" placeholder="Nome do Treino">
+            <input type="date" id="treinoData">
+            <input type="time" id="treinoDuracao" placeholder="Duração">
+            
+            <h3>Exercícios</h3>
+            <div id="exerciciosTreino"></div>
+            <button class="secondary" onclick="adicionarExercicioAoTreino()">+ Adicionar Exercício</button>
+            
+            <button onclick="salvarTreino()">Salvar Treino</button>
+        </div>
+    </div>
+
+    <div id="planosPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('dashboardPage')">← Voltar</button>
+                <h2>Planos de Treino</h2>
+            </div>
+            
+            <div id="planosList" class="list-container"></div>
+        </div>
+    </div>
+
+    <div id="historicoPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('dashboardPage')">← Voltar</button>
+                <h2>Histórico de Treinos</h2>
+            </div>
+            
+            <div class="stats-summary">
+                <h3>Resumo do Mês</h3>
+                <p>Total de treinos: <span id="totalTreinosMes">0</span></p>
+                <p>Calorias queimadas: <span id="totalCaloriasMes">0</span></p>
+                <p>Tempo total: <span id="totalTempoMes">0</span> min</p>
+            </div>
+            
+            <canvas id="progressChart" width="400" height="200"></canvas>
+            
+            <div id="historicoList" class="list-container"></div>
+        </div>
+    </div>
+
+    <div id="calculadorasPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('dashboardPage')">← Voltar</button>
+                <h2>Calculadoras Fitness</h2>
+            </div>
+            
+            <div class="calc-section">
+                <h3>Calculadora de IMC</h3>
+                <p>Seu IMC: <strong id="calcIMC">--</strong> (<span id="calcIMCStatus">--</span>)</p>
+            </div>
+            
+            <div class="calc-section">
+                <h3>Calorias Diárias Recomendadas</h3>
+                <p>Manutenção: <strong id="calcCalManu">--</strong> kcal/dia</p>
+                <p>Perda de peso: <strong id="calcCalPerda">--</strong> kcal/dia</p>
+                <p>Ganho de peso: <strong id="calcCalGanho">--</strong> kcal/dia</p>
+            </div>
+            
+            <div class="calc-section">
+                <h3>Peso Ideal</h3>
+                <p>Faixa saudável: <strong id="calcPesoIdeal">--</strong> kg</p>
+            </div>
+            
+            <div class="calc-section">
+                <h3>Taxa Metabólica Basal (TMB)</h3>
+                <p>TMB: <strong id="calcTMB">--</strong> kcal/dia</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="perfilPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('dashboardPage')">← Voltar</button>
+                <h2>Meu Perfil</h2>
+            </div>
+            
+            <div class="profile-section">
+                <h3>Dados Pessoais</h3>
+                <p><strong>Nome:</strong> <span id="perfilNome">--</span></p>
+                <p><strong>Email:</strong> <span id="perfilEmail">--</span></p>
+                <p><strong>Idade:</strong> <span id="perfilIdade">--</span></p>
+                <p><strong>Sexo:</strong> <span id="perfilSexo">--</span></p>
+            </div>
+            
+            <div class="profile-section">
+                <h3>Dados Físicos</h3>
+                <label>
+                    Peso (kg):
+                    <input type="number" id="perfilPeso" step="0.1">
+                </label>
+                <label>
+                    Altura (cm):
+                    <input type="number" id="perfilAltura">
+                </label>
+                <label>
+                    Nível de Atividade:
+                    <select id="perfilNivel">
+                        <option value="sedentario">Sedentário</option>
+                        <option value="leve">Levemente Ativo</option>
+                        <option value="moderado">Moderadamente Ativo</option>
+                        <option value="intenso">Muito Ativo</option>
+                        <option value="extremo">Extremamente Ativo</option>
+                    </select>
+                </label>
+                <button onclick="atualizarPerfil()">Atualizar Dados</button>
+            </div>
+            
+            <div class="profile-section">
+                <h3>Objetivos</h3>
+                <label>
+                    Objetivo Principal:
+                    <select id="perfilObjetivo">
+                        <option value="perder">Perder Peso</option>
+                        <option value="manter">Manter Peso</option>
+                        <option value="ganhar">Ganhar Massa</option>
+                        <option value="definir">Definição Muscular</option>
+                    </select>
+                </label>
+                <label>
+                    Peso Alvo (kg):
+                    <input type="number" id="perfilPesoAlvo" step="0.1">
+                </label>
+                <button onclick="atualizarObjetivos()">Salvar Objetivos</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="definicoesPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('dashboardPage')">← Voltar</button>
+                <h2>Definições</h2>
+            </div>
+            
+            <div class="settings-section">
+                <h3>⚙️ Preferências Gerais</h3>
+                <label class="switch-label">
+                    <span>Notificações de Treino</span>
+                    <input type="checkbox" id="settingNotif" onchange="saveSettings()">
+                </label>
+                <label class="switch-label">
+                    <span>Modo Escuro</span>
+                    <input type="checkbox" id="settingDarkMode" onchange="toggleDarkMode()">
+                </label>
+                <label class="switch-label">
+                    <span>Sons</span>
+                    <input type="checkbox" id="settingSounds" onchange="saveSettings()">
+                </label>
+            </div>
+            
+            <div class="settings-section">
+                <h3>📊 Unidades de Medida</h3>
+                <label>
+                    Peso:
+                    <select id="settingWeightUnit" onchange="saveSettings()">
+                        <option value="kg">Quilogramas (kg)</option>
+                        <option value="lb">Libras (lb)</option>
+                    </select>
+                </label>
+                <label>
+                    Altura:
+                    <select id="settingHeightUnit" onchange="saveSettings()">
+                        <option value="cm">Centímetros (cm)</option>
+                        <option value="ft">Pés/Polegadas (ft/in)</option>
+                    </select>
+                </label>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🔔 Lembretes</h3>
+                <label>
+                    Lembrete de Treino:
+                    <input type="time" id="settingReminderTime" onchange="saveSettings()">
+                </label>
+                <label class="switch-label">
+                    <span>Lembrete Diário</span>
+                    <input type="checkbox" id="settingDailyReminder" onchange="saveSettings()">
+                </label>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🎯 Metas Semanais</h3>
+                <label>
+                    Treinos por Semana:
+                    <input type="number" id="settingWeeklyGoal" min="1" max="7" value="3" onchange="saveSettings()">
+                </label>
+                <label>
+                    Meta de Calorias Semanais:
+                    <input type="number" id="settingCalorieGoal" min="100" step="100" value="1500" onchange="saveSettings()">
+                </label>
+            </div>
+            
+            <div class="settings-section">
+                <h3>🔐 Privacidade e Dados</h3>
+                <button onclick="exportData()" class="secondary">📥 Exportar Dados</button>
+                <button onclick="clearData()" class="btn-danger">🗑️ Limpar Todos os Dados</button>
+            </div>
+            
+            <div class="settings-section">
+                <h3>ℹ️ Sobre</h3>
+                <p><strong>Versão:</strong> 1.0.0</p>
+                <p><strong>Desenvolvido por:</strong> MAXFIT Team</p>
+                <p style="font-size:12px;color:#666;margin-top:10px;">
+                    © 2026 MAXFIT. Todos os direitos reservados.<br>
+                    A sua plataforma completa de fitness e bem-estar.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="localizacaoPage" class="page hidden">
+        <div class="dashboard">
+            <div class="header">
+                <button onclick="showPage('dashboardPage')">← Voltar</button>
+                <h2>📍 Localização</h2>
+            </div>
+            
+            <div class="settings-section">
+                <h3>Encontre-nos</h3>
+                <p style="margin-bottom:15px;">Visite um dos nossos ginásios MAXFIT mais próximos:</p>
+                
+                <div style="margin-bottom:15px;">
+                    <label>
+                        <strong>Escolha uma localização:</strong>
+                        <select id="mapLocation" onchange="changeMapLocation()" style="margin-top:10px;">
+                            <option value="38.7223,-9.1393">Lisboa, Portugal</option>
+                            <option value="41.1579,-8.6291">Porto, Portugal</option>
+                            <option value="40.6412,-8.6535">Aveiro, Portugal</option>
+                            <option value="40.4168,-3.7038">Madrid, Espanha</option>
+                            <option value="41.3851,2.1734">Barcelona, Espanha</option>
+                        </select>
+                    </label>
+                </div>
+                
+                <div class="map-container">
+                    <iframe 
+                        id="googleMap"
+                        width="100%" 
+                        height="450" 
+                        style="border:0;border-radius:15px;" 
+                        loading="lazy" 
+                        allowfullscreen
+                        referrerpolicy="no-referrer-when-downgrade"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d98376.89605867488!2d-9.219831753234886!3d38.72225130000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd19324616d90183%3A0xa66a53e58036d46!2sLisboa%2C%20Portugal!5e0!3m2!1spt-PT!2spt!4v1707483600000!5m2!1spt-PT!2spt">
+                    </iframe>
+                </div>
+                
+                <div style="margin-top:20px;padding:15px;background:#f0f8ff;border-radius:10px;">
+                    <h4 style="margin:0 0 10px 0;color:#667eea;">📞 Contactos</h4>
+                    <p style="margin:5px 0;"><strong>Telefone:</strong> +351 123 456 789</p>
+                    <p style="margin:5px 0;"><strong>Email:</strong> info@maxfit.pt</p>
+                    <p style="margin:5px 0;"><strong>Horário:</strong> Seg-Sex: 06:00-23:00 | Sáb-Dom: 08:00-20:00</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
